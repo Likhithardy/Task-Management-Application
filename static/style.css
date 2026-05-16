@@ -1,0 +1,71 @@
+body{
+
+    font-family: Arial;
+
+    background:#f4f4f4;
+
+    margin:0;
+
+    padding:0;
+}
+
+.container{
+
+    width:80%;
+
+    margin:auto;
+
+    margin-top:50px;
+}
+
+h1{
+
+    color:#333;
+}
+
+form{
+
+    margin-bottom:20px;
+}
+
+input{
+
+    width:70%;
+
+    padding:10px;
+
+    margin-top:10px;
+}
+
+button{
+
+    padding:10px;
+
+    background:blue;
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+}
+
+.task{
+
+    background:white;
+
+    padding:15px;
+
+    margin-top:10px;
+
+    border-radius:5px;
+}
+
+a{
+
+    text-decoration:none;
+
+    margin-right:10px;
+
+    color:red;
+}
