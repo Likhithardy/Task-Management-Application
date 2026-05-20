@@ -3,13 +3,13 @@
 
 <head>
 
-    <title>Task Manager</title>
+    <title>Premium Task Manager</title>
 
     <link rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
@@ -19,50 +19,74 @@
 
 <body>
 
-    <!-- Navbar -->
-    <nav>
+    <!-- Sidebar -->
+    <div class="sidebar">
 
-        <h2>Task Manager 🚀</h2>
+        <h2>🚀 TaskFlow</h2>
 
-        <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Tasks</a>
-            <a href="#">About</a>
-        </div>
+        <ul>
+            <li><i class="fa-solid fa-house"></i> Dashboard</li>
+            <li><i class="fa-solid fa-list-check"></i> Tasks</li>
+            <li><i class="fa-solid fa-chart-line"></i> Progress</li>
+            <li><i class="fa-solid fa-gear"></i> Settings</li>
+        </ul>
 
-    </nav>
+    </div>
 
-    <!-- Main Container -->
-    <div class="container">
+    <!-- Main -->
+    <div class="main">
 
-        <div class="top-section">
+        <!-- Topbar -->
+        <div class="topbar">
 
-            <h1>Organize Your Day ✨</h1>
+            <div>
+                <h1>Good Evening 👋</h1>
+                <p>Stay productive and complete your goals.</p>
+            </div>
 
-            <p>
-                Stay productive and manage your tasks easily.
-            </p>
-
-            <div class="task-count">
-                Total Tasks: {{ tasks|length }}
+            <div class="clock" id="clock">
+                12:00 PM
             </div>
 
         </div>
 
-        <!-- Form -->
-        <form action="/add" method="POST">
+        <!-- Stats -->
+        <div class="stats">
 
-            <input type="text"
-            name="task"
-            placeholder="Enter your task..."
-            required>
+            <div class="stat-card">
+                <h2>{{ tasks|length }}</h2>
+                <p>Total Tasks</p>
+            </div>
 
-            <button>
-                <i class="fa-solid fa-plus"></i>
-                Add
-            </button>
+            <div class="stat-card">
+                <h2>85%</h2>
+                <p>Productivity</p>
+            </div>
 
-        </form>
+            <div class="stat-card">
+                <h2>12</h2>
+                <p>Completed</p>
+            </div>
+
+        </div>
+
+        <!-- Add Task -->
+        <div class="task-box">
+
+            <form action="/add" method="POST">
+
+                <input type="text"
+                name="task"
+                placeholder="✨ Add a new task..."
+                required>
+
+                <button>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+
+            </form>
+
+        </div>
 
         <!-- Tasks -->
         <div class="tasks">
@@ -71,15 +95,15 @@
 
             <div class="task-card">
 
-                <div class="task-left">
+                <div class="left">
 
-                    <i class="fa-solid fa-check-circle"></i>
+                    <div class="circle"></div>
 
                     <p>{{ task }}</p>
 
                 </div>
 
-                <a href="/delete/{{ task[0] }}">
+                <a href="/delete/{{ loop.index0 }}">
 
                     <i class="fa-solid fa-trash"></i>
 
@@ -92,6 +116,32 @@
         </div>
 
     </div>
+
+<script>
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+
+    let ampm = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    minutes = minutes < 10 ? "0"+minutes : minutes;
+
+    document.getElementById("clock").innerHTML =
+        hours + ":" + minutes + " " + ampm;
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
 
 </body>
 
