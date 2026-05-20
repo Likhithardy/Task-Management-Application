@@ -8,54 +8,88 @@
     <link rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
 
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 </head>
 
 <body>
 
+    <!-- Navbar -->
+    <nav>
+
+        <h2>Task Manager 🚀</h2>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Tasks</a>
+            <a href="#">About</a>
+        </div>
+
+    </nav>
+
+    <!-- Main Container -->
     <div class="container">
 
-        <h1>Task Management Application</h1>
+        <div class="top-section">
 
+            <h1>Organize Your Day ✨</h1>
+
+            <p>
+                Stay productive and manage your tasks easily.
+            </p>
+
+            <div class="task-count">
+                Total Tasks: {{ tasks|length }}
+            </div>
+
+        </div>
+
+        <!-- Form -->
         <form action="/add" method="POST">
 
             <input type="text"
-            name="title"
-            placeholder="Enter Task"
+            name="task"
+            placeholder="Enter your task..."
             required>
 
-            <button type="submit">
-                Add Task
+            <button>
+                <i class="fa-solid fa-plus"></i>
+                Add
             </button>
 
         </form>
 
-        {% for task in tasks %}
+        <!-- Tasks -->
+        <div class="tasks">
 
-        <div class="task">
+            {% for task in tasks %}
 
-            <h3>
+            <div class="task-card">
 
-                {% if task.completed %}
-                    ✅
-                {% else %}
-                    ❌
-                {% endif %}
+                <div class="task-left">
 
-                {{ task.title }}
+                    <i class="fa-solid fa-check-circle"></i>
 
-            </h3>
+                    <p>{{ task[1] }}</p>
 
-            <a href="/update/{{ task.id }}">
-                Toggle
-            </a>
+                </div>
 
-            <a href="/delete/{{ task.id }}">
-                Delete
-            </a>
+                <a href="/delete/{{ task[0] }}">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
 
         </div>
-
-        {% endfor %}
 
     </div>
 

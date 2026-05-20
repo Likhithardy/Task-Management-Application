@@ -1,71 +1,77 @@
 from flask import Flask, render_template, request, redirect
-from flask_sqlalchemy import SQLAlchemy
+import sqlite3
 
 app = Flask(__name__)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasks.db'
-app.config['SECRET_KEY'] = 'secret'
+# Create Database
+def init_db():
 
-db = SQLAlchemy(app)
+    conn = sqlite3.connect("tasks.db")
+    cursor = conn.cursor()
 
-# Task Table
-class Task(db.Model):
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS tasks(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task TEXT NOT NULL
+    )
+    """)
 
-    id = db.Column(db.Integer, primary_key=True)
+    conn.commit()
+    conn.close()
 
-    title = db.Column(db.String(200), nullable=False)
-
-    completed = db.Column(db.Boolean, default=False)
+init_db()
 
 # Home Page
-@app.route('/')
-def index():
+@app.route("/")
+def home():
 
-    tasks = Task.query.all()
+    conn = sqlite3.connect("tasks.db")
+    cursor = conn.cursor()
 
-    return render_template('index.html', tasks=tasks)
+    cursor.execute("SELECT * FROM tasks")
+
+    tasks = cursor.fetchall()
+
+    conn.close()
+
+    return render_template("index.html", tasks=tasks)
 
 # Add Task
-@app.route('/add', methods=['POST'])
-def add():
+@app.route("/add", methods=["POST"])
+def add_task():
 
-    title = request.form['title']
+    task = request.form["task"]
 
-    new_task = Task(title=title)
+    conn = sqlite3.connect("tasks.db")
+    cursor = conn.cursor()
 
-    db.session.add(new_task)
+    cursor.execute(
+        "INSERT INTO tasks(task) VALUES(?)",
+        (task,)
+    )
 
-    db.session.commit()
+    conn.commit()
+    conn.close()
 
-    return redirect('/')
+    return redirect("/")
 
 # Delete Task
-@app.route('/delete/<int:id>')
-def delete(id):
+@app.route("/delete/<int:id>")
+def delete_task(id):
 
-    task = Task.query.get(id)
+    conn = sqlite3.connect("tasks.db")
+    cursor = conn.cursor()
 
-    db.session.delete(task)
+    cursor.execute(
+        "DELETE FROM tasks WHERE id=?",
+        (id,)
+    )
 
-    db.session.commit()
+    conn.commit()
+    conn.close()
 
-    return redirect('/')
+    return redirect("/")
 
-# Update Task
-@app.route('/update/<int:id>')
-def update(id):
 
-    task = Task.query.get(id)
-
-    task.completed = not task.completed
-
-    db.session.commit()
-
-    return redirect('/')
-
-if __name__ == '__main__':
-
-    with app.app_context():
-        db.create_all()
-
+if __name__ == "__main__":
     app.run(debug=True)
